@@ -1,0 +1,250 @@
+#include <stdio.h>
+#include <math.h>
+
+// ===== Function Prototypes =====
+void add(double a, double b);
+void subtract(double a, double b);
+void multiply(double a, double b);
+void divide(double a, double b);
+void modulus(int a, int b);
+void power(double a, double b);
+void squareroot(double a);
+void logarithm(double a);
+void exponential(double a);
+long long factorial(int n);
+void sineFunc(double a, int isDegree);
+void cosineFunc(double a, int isDegree);
+void tangentFunc(double a, int isDegree);
+void asinFunc(double a);
+void acosFunc(double a);
+void atanFunc(double a);
+double toRadian(double degree);
+
+// ===== Function Definitions =====
+void add(double a, double b) { printf("Result: %.2lf\n", a + b); }
+void subtract(double a, double b) { printf("Result: %.2lf\n", a - b); }
+void multiply(double a, double b) { printf("Result: %.2lf\n", a * b); }
+
+void divide(double a, double b)
+{
+    if (b == 0)
+        printf("Error: Division by zero!\n");
+    else
+        printf("Result: %.2lf\n", a / b);
+}
+
+void modulus(int a, int b)
+{
+    if (b == 0)
+        printf("Error: Modulus by zero!\n");
+    else
+        printf("Result: %d\n", a % b);
+}
+
+void power(double a, double b) { printf("Result: %.2lf\n", pow(a, b)); }
+
+void squareroot(double a)
+{
+    if (a < 0)
+        printf("Error: Negative number!\n");
+    else
+        printf("Result: %.2lf\n", sqrt(a));
+}
+
+void logarithm(double a)
+{
+    if (a <= 0)
+        printf("Error: Log domain (x > 0 required)\n");
+    else
+        printf("Result: %.2lf\n", log(a));
+}
+
+void exponential(double a) { printf("Result: %.2lf\n", exp(a)); }
+
+long long factorial(int n)
+{
+    if (n < 0)
+    {
+        printf("Error: Factorial of negative number not possible.\n");
+        return -1;
+    }
+    if (n > 20)
+    {
+        printf("Error: Number too large for factorial (max 20).\n");
+        return -1;
+    }
+    long long res = 1;
+    for (int i = 1; i <= n; i++)
+        res *= i;
+    printf("Result: %lld\n", res);
+    return res;
+}
+
+double toRadian(double degree) { return degree * M_PI / 180.0; }
+
+void sineFunc(double a, int isDegree)
+{
+    if (isDegree)
+        a = toRadian(a);
+    printf("sin = %.2lf\n", sin(a));
+}
+
+void cosineFunc(double a, int isDegree)
+{
+    if (isDegree)
+        a = toRadian(a);
+    printf("cos = %.2lf\n", cos(a));
+}
+
+void tangentFunc(double a, int isDegree)
+{
+    if (isDegree)
+        a = toRadian(a);
+    printf("tan = %.2lf\n", tan(a));
+}
+
+void asinFunc(double a)
+{
+    if (a < -1 || a > 1)
+        printf("Error: Domain [-1,1]\n");
+    else
+        printf("asin = %.2lf radians\n", asin(a));
+}
+
+void acosFunc(double a)
+{
+    if (a < -1 || a > 1)
+        printf("Error: Domain [-1,1]\n");
+    else
+        printf("acos = %.2lf radians\n", acos(a));
+}
+
+void atanFunc(double a) { printf("atan = %.2lf radians\n", atan(a)); }
+
+// ===== Main Function =====
+int main()
+{
+    int choice, angleChoice;
+    double a, b;
+
+    do
+    {
+        printf("\n===== Scientific Calculator =====\n");
+        printf("1. Addition\n2. Subtraction\n3. Multiplication\n4. Division\n");
+        printf("5. Modulus\n6. Power\n7. Square root\n8. Logarithm (base e)\n");
+        printf("9. Exponential\n10. Factorial\n");
+        printf("11. Sine\n12. Cosine\n13. Tangent\n");
+        printf("14. Inverse Sine\n15. Inverse Cosine\n16. Inverse Tangent\n");
+        printf("0. Exit\n");
+        printf("Enter your choice: ");
+
+        if (scanf("%d", &choice) != 1)
+        {
+            printf("Invalid input! Exiting...\n");
+            break;
+        }
+
+        switch (choice)
+        {
+        case 1:
+            printf("Enter two numbers: ");
+            scanf("%lf %lf", &a, &b);
+            add(a, b);
+            break;
+        case 2:
+            printf("Enter two numbers: ");
+            scanf("%lf %lf", &a, &b);
+            subtract(a, b);
+            break;
+        case 3:
+            printf("Enter two numbers: ");
+            scanf("%lf %lf", &a, &b);
+            multiply(a, b);
+            break;
+        case 4:
+            printf("Enter two numbers: ");
+            scanf("%lf %lf", &a, &b);
+            divide(a, b);
+            break;
+        case 5:
+        {
+            int x, y;
+            printf("Enter two integers: ");
+            scanf("%d %d", &x, &y);
+            modulus(x, y);
+        }
+        break;
+        case 6:
+            printf("Enter base and exponent: ");
+            scanf("%lf %lf", &a, &b);
+            power(a, b);
+            break;
+        case 7:
+            printf("Enter a number: ");
+            scanf("%lf", &a);
+            squareroot(a);
+            break;
+        case 8:
+            printf("Enter a number: ");
+            scanf("%lf", &a);
+            logarithm(a);
+            break;
+        case 9:
+            printf("Enter a number: ");
+            scanf("%lf", &a);
+            exponential(a);
+            break;
+        case 10:
+        {
+            int n;
+            printf("Enter an integer: ");
+            scanf("%d", &n);
+            factorial(n);
+        }
+        break;
+        case 11:
+            printf("Enter angle: ");
+            scanf("%lf", &a);
+            printf("1. Degree  2. Radian: ");
+            scanf("%d", &angleChoice);
+            sineFunc(a, angleChoice == 1);
+            break;
+        case 12:
+            printf("Enter angle: ");
+            scanf("%lf", &a);
+            printf("1. Degree  2. Radian: ");
+            scanf("%d", &angleChoice);
+            cosineFunc(a, angleChoice == 1);
+            break;
+        case 13:
+            printf("Enter angle: ");
+            scanf("%lf", &a);
+            printf("1. Degree  2. Radian: ");
+            scanf("%d", &angleChoice);
+            tangentFunc(a, angleChoice == 1);
+            break;
+        case 14:
+            printf("Enter value (-1 to 1): ");
+            scanf("%lf", &a);
+            asinFunc(a);
+            break;
+        case 15:
+            printf("Enter value (-1 to 1): ");
+            scanf("%lf", &a);
+            acosFunc(a);
+            break;
+        case 16:
+            printf("Enter value: ");
+            scanf("%lf", &a);
+            atanFunc(a);
+            break;
+        case 0:
+            printf("Exiting...\n");
+            break;
+        default:
+            printf("Invalid choice!\n");
+        }
+    } while (choice != 0);
+
+    return 0;
+}
